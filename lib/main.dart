@@ -4,13 +4,28 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart'
+    show DeviceOrientation, SystemChrome, rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-void main() => runApp(const MachiningApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations(
+      const [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  runApp(const MachiningApp());
+}
+
+/// Closes the keyboard. The iPhone number pad has no Done key of its own.
+void _hideKeyboard() => FocusManager.instance.primaryFocus?.unfocus();
+
+Widget _keyboardDoneButton() => const TextButton(
+      onPressed: _hideKeyboard,
+      child: Text('Done',
+          style: TextStyle(color: _C.brand, fontWeight: FontWeight.w800)),
+    );
 
 class _C {
   static const bg = Color(0xFFF6F1FA);
@@ -359,11 +374,11 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
   NamedMaterial('Hyper Duplex 2707 (A276)', 'Duplex Stainless Steel', 'M3',
       '28-32', '', '10%', 'A276', 'X2CrNiMoCoN28-8-5-1', ''),
   NamedMaterial('15-5PH', 'Precipitation Hardening St. St.', 'M2', '35-41', '',
-      '47%', '15-May', 'X4CrNiCuNb16.4', ''),
+      '47%', '15-5', 'X4CrNiCuNb16.4', ''),
   NamedMaterial('17-4PH', 'Precipitation Hardening St. St.', 'M2', '35-41', '',
       '43%', '630', 'X5CrNiCuNb16-4', ''),
-  NamedMaterial('321', 'Precipitation Hardening St. St.', 'M2', '', '80-91',
-      '36%', '321', 'X10CrNiTi18-9', ''),
+  NamedMaterial('321', 'Austenitic Stainless Steel', 'M1', '', '80-91', '36%',
+      '321', 'X10CrNiTi18-9', ''),
   NamedMaterial('GG10', 'Grey Cast Iron (180 HB Max)', 'K1, K3, K7', '',
       '60-89', '170%', 'A48-20B', 'GG10', ''),
   NamedMaterial('GG20', 'Grey Cast Iron (180 HB Max)', 'K1, K3, K7', '',
@@ -399,7 +414,7 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
   NamedMaterial('2011', 'Aluminum - Wrought - Hardened', 'N2', '', '56-70',
       '280%', '2011', 'AlCuBiPb', ''),
   NamedMaterial('2014', 'Aluminum - Wrought - Hardened', 'N2', '', '63-76',
-      '200%', '2017', 'AlCuSiMn', ''),
+      '200%', '2014', 'AlCuSiMn', ''),
   NamedMaterial('2017', 'Aluminum - Wrought - Hardened', 'N2', '', '56-72',
       '200%', '2017', 'AlCuMg1', ''),
   NamedMaterial('2024', 'Aluminum - Wrought - Hardened', 'N2', '', '66-78',
@@ -420,33 +435,33 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
       '170%', '7075', 'AlZnMgCu1,5', ''),
   NamedMaterial('C36000', 'Copper Alloys', 'N7, N8, N9', '', '≤60', '170%',
       'C36000', 'CuZn36Pb3', ''),
-  NamedMaterial('20CB-3', 'Iron (Fe) Based - Supper Alloys', 'S2', '≤26', '≥99',
+  NamedMaterial('20CB-3', 'Iron (Fe) Based - Super Alloys', 'S2', '≤26', '≥99',
       '45%', 'ASTM B463', '', ''),
-  NamedMaterial('A-286', 'Iron (Fe) Based - Supper Alloys', 'S2', '23-31', '',
+  NamedMaterial('A-286', 'Iron (Fe) Based - Super Alloys', 'S2', '23-31', '',
       '40%', 'ASTM 368', 'X5NiCrTi2515', ''),
-  NamedMaterial('Discaloy 16', 'Iron (Fe) Based - Supper Alloys', 'S2', '21-29',
+  NamedMaterial('Discaloy 16', 'Iron (Fe) Based - Super Alloys', 'S2', '21-29',
       '≥100', '40%', '5725', '', ''),
-  NamedMaterial('Discaloy 24', 'Iron (Fe) Based - Supper Alloys', 'S2', '21-29',
+  NamedMaterial('Discaloy 24', 'Iron (Fe) Based - Super Alloys', 'S2', '21-29',
       '≥100', '40%', 'ASTM A638', '', ''),
-  NamedMaterial('Incoloy 800', 'Iron (Fe) Based - Supper Alloys', 'S1', '',
+  NamedMaterial('Incoloy 800', 'Iron (Fe) Based - Super Alloys', 'S1', '',
       '80-89', '50%', 'ASME SB409', 'X10NiCrAlTi3220', ''),
-  NamedMaterial('Incoloy 801', 'Iron (Fe) Based - Supper Alloys', 'S2', '≤21',
+  NamedMaterial('Incoloy 801', 'Iron (Fe) Based - Super Alloys', 'S2', '≤21',
       '93-100', '50%', '5552', 'G.X50CrNi3030', ''),
-  NamedMaterial('Incoloy 802', 'Iron (Fe) Based - Supper Alloys', 'S1', '',
+  NamedMaterial('Incoloy 802', 'Iron (Fe) Based - Super Alloys', 'S1', '',
       '86-97', '50%', '', '', ''),
-  NamedMaterial('Incoloy DS', 'Iron (Fe) Based - Supper Alloys', 'S1', '',
+  NamedMaterial('Incoloy DS', 'Iron (Fe) Based - Super Alloys', 'S1', '',
       '86-97', '50%', '', 'X12NiCrSi3616', ''),
-  NamedMaterial('Marval 18', 'Iron (Fe) Based - Supper Alloys', 'S2', '31-36',
+  NamedMaterial('Marval 18', 'Iron (Fe) Based - Super Alloys', 'S2', '31-36',
       '', '25%', '', '', ''),
-  NamedMaterial('Udimet B-250', 'Iron (Fe) Based - Supper Alloys', 'S2',
-      '31-36', '', '25%', '', '', ''),
-  NamedMaterial('Udimet B-300', 'Iron (Fe) Based - Supper Alloys', 'S2',
-      '31-36', '', '25%', '', '', ''),
-  NamedMaterial('W-545', 'Iron (Fe) Based - Supper Alloys', 'S2', '31-36', '',
+  NamedMaterial('Udimet B-250', 'Iron (Fe) Based - Super Alloys', 'S2', '31-36',
+      '', '25%', '', '', ''),
+  NamedMaterial('Udimet B-300', 'Iron (Fe) Based - Super Alloys', 'S2', '31-36',
+      '', '25%', '', '', ''),
+  NamedMaterial('W-545', 'Iron (Fe) Based - Super Alloys', 'S2', '31-36', '',
       '40%', 'AlSl:665', '', ''),
   NamedMaterial(
       'Hastelloy C-276',
-      'Nickel (Ni) Based - Supper Alloys (20 HRC Max)',
+      'Nickel (Ni) Based - Super Alloys (20 HRC Max)',
       'S3',
       '',
       '91-99',
@@ -454,39 +469,39 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
       '',
       'G-NiMo30',
       ''),
-  NamedMaterial('Hastelloy X', 'Nickel (Ni) Based - Supper Alloys (20 HRC Max)',
+  NamedMaterial('Hastelloy X', 'Nickel (Ni) Based - Super Alloys (20 HRC Max)',
       'S3', '≤21', '93-100', '18%', '5536', 'NiCr22FeMo', ''),
-  NamedMaterial('Monel 400', 'Nickel (Ni) Based - Supper Alloys (20 HRC Max)',
+  NamedMaterial('Monel 400', 'Nickel (Ni) Based - Super Alloys (20 HRC Max)',
       'S3', '', '66-80', '45%', '4544', 'NiCu30Fe', ''),
-  NamedMaterial('Monel K500', 'Nickel (Ni) Based - Supper Alloys (20 HRC Max)',
+  NamedMaterial('Monel K500', 'Nickel (Ni) Based - Super Alloys (20 HRC Max)',
       'S3', '23-33', '', '35%', '4676', 'NiCu30Al', ''),
-  NamedMaterial('Monel R405', 'Nickel (Ni) Based - Supper Alloys (20 HRC Max)',
+  NamedMaterial('Monel R405', 'Nickel (Ni) Based - Super Alloys (20 HRC Max)',
       'S3', '', '66-80', '45%', '4674', '', ''),
-  NamedMaterial('Nimonic 75', 'Nickel (Ni) Based - Supper Alloys (20 HRC Max)',
+  NamedMaterial('Nimonic 75', 'Nickel (Ni) Based - Super Alloys (20 HRC Max)',
       'S3', '', '89-97', '17%', '', 'NiCr20Ti', ''),
-  NamedMaterial('Haynes 556', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Haynes 556', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '21-33', '≥100', '19%', '5768', 'X12CrCoNi2120', ''),
-  NamedMaterial('Haynes 625', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Haynes 625', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '23-33', '', '17%', 'ASME SB443', 'NiCr22Mo9Nb', ''),
-  NamedMaterial('Haynes X-750', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Haynes X-750', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '26-39', '', '13%', '5542', '', ''),
-  NamedMaterial('Incoloy 903', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Incoloy 903', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '26-36', '', '11%', '', 'NiFe42K15Nb', ''),
-  NamedMaterial('Incoloy 925', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Incoloy 925', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '26-36', '', '15%', '', '', ''),
-  NamedMaterial('Inconel 050', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 050', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '28-39', '', '13%', '', '', ''),
-  NamedMaterial('Inconel 625', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 625', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '23-33', '', '17%', 'ASME SB443.4', 'NiCr22Mo9Nb', ''),
-  NamedMaterial('Inconel 702', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 702', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '21-31', '≥100', '19%', '5550', '', ''),
-  NamedMaterial('Inconel 706', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 706', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '26-39', '', '11%', 'AMS 5702', '', ''),
-  NamedMaterial('Inconel 718', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 718', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-43', '', '10%', '5383', 'NiCr19Fe19NbMo', ''),
   NamedMaterial(
       'Inconel 718 DA',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+      'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4',
       '33-44',
       '',
@@ -496,7 +511,7 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
       ''),
   NamedMaterial(
       'Inconel 718 OP',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+      'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4',
       '31-43',
       '',
@@ -506,7 +521,7 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
       ''),
   NamedMaterial(
       'Inconel 718 Plus',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+      'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4',
       '32-43',
       '',
@@ -514,51 +529,27 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
       '',
       '',
       ''),
-  NamedMaterial('Inconel 720', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 720', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '37-44', '', '9%', '', '', ''),
-  NamedMaterial('Inconel 722', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 722', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '26-36', '', '14%', '5541', 'NiCr16FeTi', ''),
-  NamedMaterial('Inconel 725', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 725', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-39', '', '13%', '', '', ''),
-  NamedMaterial('Inconel 783', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Inconel 783', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '26-36', '', '14%', '', '', ''),
-  NamedMaterial(
-      'Inconel MA754',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
-      'S4',
-      '26-36',
-      '',
-      '17%',
-      '',
-      '',
-      ''),
-  NamedMaterial(
-      'Inconel X-750',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
-      'S4',
-      '26-39',
-      '',
-      '15%',
-      '5542',
-      'NiCr16FeTi',
-      ''),
-  NamedMaterial(
-      'Inconel X-751',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
-      'S4',
-      '26-39',
-      '',
-      '14%',
-      '',
-      '',
-      ''),
-  NamedMaterial('M-252', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)', 'S4',
+  NamedMaterial('Inconel MA754', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
+      'S4', '26-36', '', '17%', '', '', ''),
+  NamedMaterial('Inconel X-750', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
+      'S4', '26-39', '', '15%', '5542', 'NiCr16FeTi', ''),
+  NamedMaterial('Inconel X-751', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
+      'S4', '26-39', '', '14%', '', '', ''),
+  NamedMaterial('M-252', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)', 'S4',
       '31-39', '', '5%', '5551', 'G-NiCr19Co', ''),
-  NamedMaterial('MP35N', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)', 'S4',
+  NamedMaterial('MP35N', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)', 'S4',
       '28-41', '', '18%', '', '', ''),
   NamedMaterial(
       'Multimet N-155',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+      'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4',
       '23-33',
       '',
@@ -568,7 +559,7 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
       ''),
   NamedMaterial(
       'Multimet N-156',
-      'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+      'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4',
       '23-33',
       '',
@@ -576,38 +567,38 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
       '',
       '',
       ''),
-  NamedMaterial('Nimonic 105', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Nimonic 105', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-41', '', '14%', '', 'NiCo20Cr15MoAlTi', ''),
-  NamedMaterial('Nimonic 80A', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Nimonic 80A', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '28-36', '', '12%', '', 'NiCr20TiAl', ''),
-  NamedMaterial('Nimonic 90', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Nimonic 90', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '28-36', '', '10%', '', 'NiCr20Co18Ti', ''),
-  NamedMaterial('Nimonic 901', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Nimonic 901', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-39', '', '13%', '5660, 5661', 'NiCr15MoTi', ''),
-  NamedMaterial('Nimonic C263', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Nimonic C263', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '26-36', '', '18%', '', 'NiCr20CoMoTi', ''),
-  NamedMaterial('Nimonic PK33', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Nimonic PK33', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-39', '', '12%', '', 'NiCr20Co16MoTi', ''),
-  NamedMaterial('René 41', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
-      'S4', '33-44', '', '15%', '5712, 5713', 'NiCr19Co11MoTi', ''),
-  NamedMaterial('S 590', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)', 'S4',
+  NamedMaterial('René 41', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)', 'S4',
+      '33-44', '', '15%', '5712, 5713', 'NiCr19Co11MoTi', ''),
+  NamedMaterial('S 590', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)', 'S4',
       '26-36', '', '18%', '5533', 'X40CoCrNi2020', ''),
-  NamedMaterial('Udimet 520', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Udimet 520', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-39', '', '11%', '', '', ''),
-  NamedMaterial('Udimet 718', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Udimet 718', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-43', '', '10%', '5383', 'NiCr19Fe19NbMo', ''),
-  NamedMaterial('Waspaloy®', 'Nickel (Ni) Based - Supper Alloys (21-42 HRC)',
+  NamedMaterial('Waspaloy®', 'Nickel (Ni) Based - Super Alloys (21-42 HRC)',
       'S4', '31-41', '', '12%', '5544', 'NiCr20Co14MoTi', ''),
-  NamedMaterial('Stellite 151', 'Cobalt (Co) Based - Supper Alloys', 'S4',
+  NamedMaterial('Stellite 151', 'Cobalt (Co) Based - Super Alloys', 'S4',
       '43-51', '', '6%', '', '', ''),
-  NamedMaterial('Stellite 21', 'Cobalt (Co) Based - Supper Alloys', 'S4',
+  NamedMaterial('Stellite 21', 'Cobalt (Co) Based - Super Alloys', 'S4',
       '31-38', '', '17%', '', '', ''),
-  NamedMaterial('Stellite 25 (L605)', 'Cobalt (Co) Based - Supper Alloys', 'S4',
+  NamedMaterial('Stellite 25 (L605)', 'Cobalt (Co) Based - Super Alloys', 'S4',
       '26-33', '', '12%', '5759', 'CoCr20W15Ni', ''),
-  NamedMaterial('Stellite 31 (X40)', 'Cobalt (Co) Based - Supper Alloys', 'S4',
+  NamedMaterial('Stellite 31 (X40)', 'Cobalt (Co) Based - Super Alloys', 'S4',
       '35-43', '', '6%', 'ASTM A567', 'CoCr25NiW', ''),
-  NamedMaterial('Stellite 6', 'Cobalt (Co) Based - Supper Alloys', 'S4',
-      '41-47', '', '19%', '', '', ''),
+  NamedMaterial('Stellite 6', 'Cobalt (Co) Based - Super Alloys', 'S4', '41-47',
+      '', '19%', '', '', ''),
   NamedMaterial('Ti-99.5 (Grade 1)', 'Pure Titanium', 'S6', '', '70-84', '46%',
       'Grade 1 B381F4', 'Ti-99.5', ''),
   NamedMaterial('Ti-99.6 (Grade 2)', 'Pure Titanium', 'S6', '', '78-89', '40%',
@@ -649,17 +640,17 @@ const List<NamedMaterial> _kNamedMaterialsCore = [
   NamedMaterial(
       'Ti-6-7', 'Titanium alloys', 'S7, S8', '31-38', '', '20%', '', '', ''),
   NamedMaterial('Ti-6Al-4V (Grade 5)', 'Titanium alloys', 'S7, S8', '31-38', '',
-      '20%', '4906, 4920, 4928,', 'TiAl6V4', ''),
+      '20%', '4906, 4920, 4928', 'TiAl6V4', ''),
   NamedMaterial('Ti-6Al-4V ELI', 'Titanium alloys', 'S7, S8', '31-38', '',
       '20%', '4907, 4930, 4931', '', ''),
   NamedMaterial('Ti-6Al-4V MIL', 'Titanium alloys', 'S7, S8', '31-38', '',
-      '17%', '4906, 4920, 4928,', 'TiAl6V4', ''),
+      '17%', '4906, 4920, 4928', 'TiAl6V4', ''),
   NamedMaterial('Ti-6Al-4Zr-2Mo-2Sn', 'Titanium alloys', 'S7, S8', '33-41', '',
       '24%', '', '', ''),
   NamedMaterial('Ti-6Al-4Zr-2Mo-2Sn-0.2Si', 'Titanium alloys', 'S7, S8',
       '33-41', '', '24%', '4919, 4975, 4976', 'TiAl6Zr4Mo2Sn2', ''),
   NamedMaterial('Ti-6Al-6V-2Sn', 'Titanium alloys', 'S7, S8', '33-41', '',
-      '18%', '4971', 'TiAl16V6Sn2', ''),
+      '18%', '4971', 'TiAl6V6Sn2', ''),
   NamedMaterial('Ti-8Al-1Mo-1V', 'Titanium alloys', 'S7, S8', '31-38', '',
       '18%', '4915, 4933, 4972', 'TiAl8Mo1V1', ''),
 ];
@@ -969,7 +960,7 @@ const List<NamedMaterial> _kVdiGroup1 = [
       '',
       '',
       '',
-      '1',
+      '',
       'St52-3',
       'S355JR',
       'JIS SM50YA | BS 4360-50C | AFNOR E36-3 | SS 2172 | UNI Fe510B | Brand 17G1S | Mat.No 1.0570'),
@@ -1130,7 +1121,7 @@ const List<NamedMaterial> _kVdiGroup1 = [
       '',
       'JIS S25C | BS 436055E | SS 2145 | UNI FeE390KG | Mat.No 1.8900'),
   NamedMaterial(
-      'St44-2 (1.8900)',
+      'St44-2',
       'Non-alloyed steel (VDI 1) - ~0.15% C, Annealed',
       'P1, P6',
       '',
@@ -1139,7 +1130,7 @@ const List<NamedMaterial> _kVdiGroup1 = [
       'A36',
       'St44-2',
       '',
-      'BS 436043A | AFNOR NFA35-501E28 | SS 1411 | Mat.No 1.8900'),
+      'BS 436043A | AFNOR NFA35-501E28 | SS 1411 | Mat.No 1.0044'),
   NamedMaterial(
       'StE320-3Z',
       'Non-alloyed steel (VDI 1) - ~0.15% C, Annealed',
@@ -1158,148 +1149,140 @@ final List<NamedMaterial> kNamedMaterials = [
   ..._kVdiGroup1,
 ];
 
+/// Upper limits (mm) of the main ISO 286-1 size ranges.
 const List<double> kToleranceStepBounds = [
-  3,
-  6,
-  10,
-  18,
-  30,
-  50,
-  80,
-  120,
-  180,
-  250,
-  315,
-  400,
-  500
+  3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500, //
 ];
 
-const Map<int, double> kItGradeMultiplier = {
-  5: 7,
-  6: 10,
-  7: 16,
-  8: 25,
-  9: 40,
-  10: 64,
-  11: 100,
-  12: 160,
-  13: 250,
-  14: 400,
-  15: 640,
-  16: 1000,
+/// Upper limits (mm) of the finer ranges ISO 286-1 uses for c, s and u.
+const List<double> kToleranceSubStepBounds = [
+  3, 6, 10, 14, 18, 24, 30, 40, 50, 65, 80, 100, 120, //
+  140, 160, 180, 200, 225, 250, 280, 315, 355, 400, 450, 500,
+];
+
+/// Standard tolerance widths (microns), one per main size range.
+const Map<int, List<double>> kItMicrons = {
+  4: [3, 4, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20],
+  5: [4, 5, 6, 8, 9, 11, 13, 15, 18, 20, 23, 25, 27],
+  6: [6, 8, 9, 11, 13, 16, 19, 22, 25, 29, 32, 36, 40],
+  7: [10, 12, 15, 18, 21, 25, 30, 35, 40, 46, 52, 57, 63],
+  8: [14, 18, 22, 27, 33, 39, 46, 54, 63, 72, 81, 89, 97],
+  9: [25, 30, 36, 43, 52, 62, 74, 87, 100, 115, 130, 140, 155],
+  10: [40, 48, 58, 70, 84, 100, 120, 140, 160, 185, 210, 230, 250],
+  11: [60, 75, 90, 110, 130, 160, 190, 220, 250, 290, 320, 360, 400],
+  12: [100, 120, 150, 180, 210, 250, 300, 350, 400, 460, 520, 570, 630],
+  13: [140, 180, 220, 270, 330, 390, 460, 540, 630, 720, 810, 890, 970],
+  14: [
+    250, 300, 360, 430, 520, 620, 740, 870, 1000, 1150, 1300, 1400, 1550, //
+  ],
+  15: [
+    400, 480, 580, 700, 840, 1000, 1200, 1400, 1600, 1850, 2100, 2300, 2500, //
+  ],
+  16: [
+    600, 750, 900, 1100, 1300, 1600, 1900, 2200, 2500, 2900, 3200, 3600,
+    4000, //
+  ],
 };
 
+/// Shaft fundamental deviations (microns): es for c-g, ei for k-u.
+/// Lists of 13 follow the main ranges, lists of 25 the finer ranges.
 const Map<String, List<double>> kShaftDeviation = {
   'c': [
-    -60,
-    -70,
-    -80,
-    -95,
-    -110,
-    -120,
-    -130,
-    -150,
-    -180,
-    -200,
-    -210,
-    -230,
-    -240
+    -60, -70, -80, -95, -95, -110, -110, -120, -130, -140, -150, -170, -180, //
+    -200, -210, -230, -240, -260, -280, -300, -330, -360, -400, -440, -480,
   ],
   'd': [-20, -30, -40, -50, -65, -80, -100, -120, -145, -170, -190, -210, -230],
   'e': [-14, -20, -25, -32, -40, -50, -60, -72, -85, -100, -110, -125, -135],
   'f': [-6, -10, -13, -16, -20, -25, -30, -36, -43, -50, -56, -62, -68],
   'g': [-2, -4, -5, -6, -7, -9, -10, -12, -14, -15, -17, -18, -20],
   'k': [0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5],
+  'm': [2, 4, 6, 7, 8, 9, 11, 13, 15, 17, 20, 21, 23],
   'n': [4, 8, 10, 12, 15, 17, 20, 23, 27, 31, 34, 37, 40],
   'p': [6, 12, 15, 18, 22, 26, 32, 37, 43, 50, 56, 62, 68],
-  's': [14, 19, 23, 28, 35, 43, 53, 64, 76, 90, 100, 108, 114],
-  'u': [18, 23, 28, 33, 41, 48, 60, 74, 88, 106, 126, 146, 166],
+  's': [
+    14, 19, 23, 28, 28, 35, 35, 43, 43, 53, 59, 71, 79, //
+    92, 100, 108, 122, 130, 140, 158, 170, 190, 208, 232, 252,
+  ],
+  'u': [
+    18, 23, 28, 33, 33, 41, 48, 60, 70, 87, 102, 124, 144, //
+    170, 190, 210, 236, 258, 284, 315, 350, 390, 435, 490, 540,
+  ],
 };
 
 const List<String> kShaftLetters = [
-  'c',
-  'd',
-  'e',
-  'f',
-  'g',
-  'h',
-  'js',
-  'k',
-  'n',
-  'p',
-  's',
-  'u'
+  'c', 'd', 'e', 'f', 'g', 'h', 'js', 'k', 'm', 'n', 'p', 's', 'u', //
 ];
 const List<String> kHoleLetters = [
-  'D',
-  'E',
-  'F',
-  'G',
-  'H',
-  'JS',
-  'K',
-  'N',
-  'P',
-  'S'
+  'D', 'E', 'F', 'G', 'H', 'JS', 'K', 'M', 'N', 'P', 'S', //
 ];
 
-int _toleranceStepIndex(double d) {
-  for (int i = 0; i < kToleranceStepBounds.length; i++) {
-    if (d <= kToleranceStepBounds[i]) return i;
-  }
-  return kToleranceStepBounds.length - 1;
+const double kMaxToleranceSizeMm = 500;
+
+int _rangeIndex(double d, List<double> bounds) =>
+    bounds.indexWhere((b) => d <= b);
+
+double itValueMicrons(double nominalMm, int grade) =>
+    kItMicrons[grade]![_rangeIndex(nominalMm, kToleranceStepBounds)];
+
+double _fundamentalDeviation(double nominalMm, String letter) {
+  final table = kShaftDeviation[letter]!;
+  final bounds = table.length == kToleranceStepBounds.length
+      ? kToleranceStepBounds
+      : kToleranceSubStepBounds;
+  return table[_rangeIndex(nominalMm, bounds)];
 }
 
-double _toleranceRangeGeoMean(double d) {
-  final lo = _toleranceStepIndex(d) == 0
-      ? 1.0
-      : kToleranceStepBounds[_toleranceStepIndex(d) - 1];
-  final hi = kToleranceStepBounds[_toleranceStepIndex(d)];
-  return math.sqrt(lo * hi);
-}
-
-double itValueMicrons(double nominalMm, int grade) {
-  final dGeo = _toleranceRangeGeoMean(nominalMm);
-  final i = 0.45 * math.pow(dGeo, 1 / 3) + 0.001 * dGeo;
-  final mult = kItGradeMultiplier[grade] ?? kItGradeMultiplier[7]!;
-  return i * mult;
-}
-
-(double, double) holeDeviation(double nominalMm, int grade, String letter) {
+/// Upper and lower deviation (microns) of a hole, or null where ISO 286 gives
+/// no value: sizes above 500 mm, and K above grade 8 for sizes above 3 mm.
+(double, double)? holeDeviation(double nominalMm, int grade, String letter) {
+  if (nominalMm <= 0 || nominalMm > kMaxToleranceSizeMm) return null;
   final it = itValueMicrons(nominalMm, grade);
   if (letter == 'H') return (it, 0);
   if (letter == 'JS') return (it / 2, -it / 2);
 
-  final mirror = letter.toLowerCase();
-  final table = kShaftDeviation[mirror];
-  if (table == null) return (it, 0);
+  final base = _fundamentalDeviation(nominalMm, letter.toLowerCase());
+  if (['D', 'E', 'F', 'G'].contains(letter)) return (it - base, -base);
 
-  final idx = _toleranceStepIndex(nominalMm);
-  final dev = table[idx];
+  final small = nominalMm <= 3;
+  if (letter == 'K' && grade > 8 && !small) return null;
 
-  if (['d', 'e', 'f', 'g'].contains(mirror)) {
-    final ei = -dev;
-    return (ei + it, ei);
+  double es;
+  if (letter == 'N' && grade > 8 && !small) {
+    es = 0;
+  } else if (letter == 'M' &&
+      grade == 6 &&
+      nominalMm > 250 &&
+      nominalMm <= 315) {
+    es = -9; // Listed exception in ISO 286-1.
+  } else {
+    // ISO 286-1 delta: K, M, N up to IT8 and P to U up to IT7.
+    final deltaLimit = ['K', 'M', 'N'].contains(letter) ? 8 : 7;
+    final delta = (!small && grade <= deltaLimit)
+        ? it - itValueMicrons(nominalMm, grade - 1)
+        : 0.0;
+    es = delta - base;
   }
-
-  final es = -dev;
   return (es, es - it);
 }
 
-(double, double) shaftDeviation(double nominalMm, int grade, String letter) {
+/// Upper and lower deviation (microns) of a shaft, or null above 500 mm.
+(double, double)? shaftDeviation(double nominalMm, int grade, String letter) {
+  if (nominalMm <= 0 || nominalMm > kMaxToleranceSizeMm) return null;
   final it = itValueMicrons(nominalMm, grade);
   if (letter == 'h') return (0, -it);
   if (letter == 'js') return (it / 2, -it / 2);
 
-  final idx = _toleranceStepIndex(nominalMm);
-  final table = kShaftDeviation[letter];
-  if (table == null) return (0, -it);
+  final base = _fundamentalDeviation(nominalMm, letter);
+  if (['c', 'd', 'e', 'f', 'g'].contains(letter)) return (base, base - it);
 
-  final dev = table[idx];
-  if (['c', 'd', 'e', 'f', 'g'].contains(letter)) {
-    return (dev, dev - it);
-  }
-  return (dev + it, dev);
+  final ei = (letter == 'k' && grade > 7) ? 0.0 : base;
+  return (ei + it, ei);
+}
+
+/// Mean chip thickness for side milling with a 90 degree cutter.
+double meanChipThickness(double fz, double ae, double diameter) {
+  final ratio = math.min(ae / diameter, 1.0);
+  return fz * 2 * ratio / math.acos(1 - 2 * ratio);
 }
 
 class ThreadSize {
@@ -1586,7 +1569,7 @@ const List<ThreadSize> kMetricCoarse = [
 ];
 
 const List<ThreadSize> kMetricFine = [
-  ThreadSize('M2.2', 2.2, 0.35, 2.15),
+  ThreadSize('M2.2', 2.2, 0.35, 1.85),
   ThreadSize('M3', 3, 0.35, 2.65),
   ThreadSize('M3.5', 3.5, 0.35, 3.15),
   ThreadSize('M4', 4, 0.5, 3.5),
@@ -1629,7 +1612,7 @@ const List<ThreadSize> kMetricFine = [
   ThreadSize('M24x1.5', 24, 1.5, 22.5),
   ThreadSize('M24x2', 24, 2, 22),
   ThreadSize('M25', 25, 2, 23),
-  ThreadSize('M26', 26, 2.5, 24.5),
+  ThreadSize('M26', 26, 1.5, 24.5),
   ThreadSize('M27x1', 27, 1, 26),
   ThreadSize('M27x1.5', 27, 1.5, 25.5),
   ThreadSize('M27x2', 27, 2, 25),
@@ -2168,9 +2151,11 @@ void _openOperation(BuildContext context, OpMeta op) {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-              'Solid carbide and indexable tools use different feed-rate formulas. Choose which one you\'re using.',
-              style: TextStyle(height: 1.4)),
+          Text(
+              op.operation == Operation.drilling
+                  ? 'Choose the type of drill you\'re using. For both, enter the feed per revolution from the catalogue.'
+                  : 'Choose the type of cutter you\'re using. Indexable cutters also show the insert cost.',
+              style: const TextStyle(height: 1.4)),
           const SizedBox(height: 20),
           _toolTypeButton(ctx, 'Solid Carbide', ToolType.solidCarbide),
           const SizedBox(height: 10),
@@ -2448,6 +2433,7 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
   double? _cuttingForce;
   double? _torque;
   double? _power;
+  double? _costPerEdge;
   double? _cpc;
   double? _totalTime;
   MaterialSpec? _material;
@@ -2472,80 +2458,11 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
 
   bool _rpmIsDriving = false;
   bool _feedRateIsDriving = false;
-  bool _syncing = false;
-  bool _recalculating = false;
-
-  final FocusNode _speedFocusNode = FocusNode();
-  final FocusNode _rpmFocusNode = FocusNode();
-  final FocusNode _feedFocusNode = FocusNode();
-  final FocusNode _feedRateFocusNode = FocusNode();
 
   static const double _assumedEfficiency = 0.80;
 
   Operation get _operation => widget.meta.operation;
   Color get _accent => _C.brand;
-
-  @override
-  void initState() {
-    super.initState();
-    _diameterCtrl.addListener(_recalculate);
-
-    _speedCtrl.addListener(() {
-      if (_syncing) return;
-      _rpmIsDriving = false;
-      _recalculate();
-    });
-    _rpmCtrl.addListener(() {
-      if (_syncing) return;
-      _rpmIsDriving = true;
-      _recalculate();
-    });
-    _speedFocusNode.addListener(() {
-      if (_speedFocusNode.hasFocus) {
-        _rpmIsDriving = false;
-        setState(() {});
-      }
-    });
-    _rpmFocusNode.addListener(() {
-      if (_rpmFocusNode.hasFocus) {
-        _rpmIsDriving = true;
-        setState(() {});
-      }
-    });
-
-    _feedCtrl.addListener(() {
-      if (_syncing) return;
-      _feedRateIsDriving = false;
-      _recalculate();
-    });
-    _feedRateCtrl.addListener(() {
-      if (_syncing) return;
-      _feedRateIsDriving = true;
-      _recalculate();
-    });
-    _feedFocusNode.addListener(() {
-      if (_feedFocusNode.hasFocus) {
-        _feedRateIsDriving = false;
-        setState(() {});
-      }
-    });
-    _feedRateFocusNode.addListener(() {
-      if (_feedRateFocusNode.hasFocus) {
-        _feedRateIsDriving = true;
-        setState(() {});
-      }
-    });
-
-    _depthCtrl.addListener(_recalculate);
-    _widthCtrl.addListener(_recalculate);
-    _teethCtrl.addListener(_recalculate);
-    _lengthCtrl.addListener(_recalculate);
-    _toolPriceCtrl.addListener(_recalculate);
-    _toolLifeCtrl.addListener(_recalculate);
-    _edgesCtrl.addListener(_recalculate);
-    _holesCtrl.addListener(_recalculate);
-    _passesCtrl.addListener(_recalculate);
-  }
 
   @override
   void dispose() {
@@ -2563,12 +2480,12 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
     _edgesCtrl.dispose();
     _holesCtrl.dispose();
     _passesCtrl.dispose();
-    _speedFocusNode.dispose();
-    _rpmFocusNode.dispose();
-    _feedFocusNode.dispose();
-    _feedRateFocusNode.dispose();
     super.dispose();
   }
+
+  String get _forceLabel => _operation == Operation.milling
+      ? 'Mean cutting force Fc'
+      : 'Main cutting force Fc';
 
   String get uDiameter => _units == Units.metric ? 'mm' : 'in';
   String get uSpeed => _units == Units.metric ? 'm/min' : 'SFM';
@@ -2580,20 +2497,48 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
   String get uMrr => _units == Units.metric ? 'cm3/min' : 'in3/min';
   String get uLength => _units == Units.metric ? 'mm' : 'in';
 
-  void _setSilently(TextEditingController ctrl, String text) {
-    _syncing = true;
-    ctrl.text = text;
-    _syncing = false;
+  String _trimNumber(double v, int decimals) {
+    final text = v.toStringAsFixed(decimals);
+    return text.contains('.') ? text.replaceFirst(RegExp(r'\.?0+$'), '') : text;
   }
 
-  void _recalculate() {
-    if (_recalculating) return;
-    _recalculating = true;
-    try {
-      _recalculateImpl();
-    } finally {
-      _recalculating = false;
-    }
+  void _convertField(TextEditingController ctrl, double factor, int decimals) {
+    final v = double.tryParse(ctrl.text);
+    if (v != null) ctrl.text = _trimNumber(v * factor, decimals);
+  }
+
+  /// Switches units and converts what has been typed, so 10 mm becomes
+  /// 0.3937 in rather than 10 in.
+  void _changeUnits(Units units) {
+    if (units == _units) return;
+    _hideKeyboard();
+    final toInch = units == Units.imperial;
+    final length = toInch ? 1 / 25.4 : 25.4;
+    setState(() {
+      _units = units;
+      _isFormTap = false;
+      _convertField(_speedCtrl, toInch ? 1 / 0.3048 : 0.3048, 2);
+      _convertField(_lengthCtrl, length, toInch ? 4 : 3);
+      if (_operation == Operation.tapping) {
+        // Metric taps are typed in and imperial taps come from a list, so a
+        // size from one side has no meaning on the other.
+        _clearTapSize();
+      } else {
+        _convertField(_diameterCtrl, length, toInch ? 4 : 3);
+        _convertField(_depthCtrl, length, toInch ? 4 : 3);
+        _convertField(_widthCtrl, length, toInch ? 4 : 3);
+        _convertField(_feedCtrl, length, toInch ? 6 : 4);
+        _convertField(_feedRateCtrl, length, 2);
+      }
+    });
+    _recalculate();
+  }
+
+  void _clearTapSize() {
+    _selectedThreadSize = null;
+    _diameterCtrl.clear();
+    _feedCtrl.clear();
+    _feedRateCtrl.clear();
   }
 
   double? _lookupMetricPublishedDrill(double diameterMm, double pitchMm) {
@@ -2606,7 +2551,7 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
     return null;
   }
 
-  void _recalculateImpl() {
+  void _recalculate() {
     final D = double.tryParse(_diameterCtrl.text);
     double? Vc = double.tryParse(_speedCtrl.text);
     double? n = double.tryParse(_rpmCtrl.text);
@@ -2617,51 +2562,39 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
     final z = double.tryParse(_teethCtrl.text);
     final L = double.tryParse(_lengthCtrl.text);
 
-    final rpmDriving = _rpmFocusNode.hasFocus
-        ? true
-        : _speedFocusNode.hasFocus
-            ? false
-            : _rpmIsDriving;
-
-    if (D != null && D > 0) {
-      if (!rpmDriving && Vc != null && Vc > 0) {
-        n = _units == Units.metric
-            ? (Vc * 1000) / (math.pi * D)
-            : (Vc * 12) / (math.pi * D);
-        if (n.isFinite) _setSilently(_rpmCtrl, n.toStringAsFixed(0));
-      } else if (rpmDriving && n != null && n > 0) {
-        Vc = _units == Units.metric
-            ? (n * math.pi * D) / 1000
-            : (n * math.pi * D) / 12;
-        if (Vc.isFinite) _setSilently(_speedCtrl, Vc.toStringAsFixed(2));
-      }
+    // The value the user typed last drives; the other one follows it and is
+    // blanked when it can no longer be worked out.
+    if (_rpmIsDriving) {
+      Vc = (D != null && D > 0 && n != null && n > 0)
+          ? (n * math.pi * D) / (_units == Units.metric ? 1000 : 12)
+          : null;
+      _speedCtrl.text = Vc == null ? '' : Vc.toStringAsFixed(2);
+    } else {
+      n = (D != null && D > 0 && Vc != null && Vc > 0)
+          ? (Vc * (_units == Units.metric ? 1000 : 12)) / (math.pi * D)
+          : null;
+      _rpmCtrl.text = n == null ? '' : n.toStringAsFixed(0);
     }
 
-    if (_operation != Operation.tapping && n != null && n > 0) {
-      double? multiplier;
-      if (_operation == Operation.milling ||
-          (_operation == Operation.drilling && _isIndexable)) {
-        if (z != null && z > 0) multiplier = z * n;
-      } else {
-        multiplier = n;
+    if (_operation == Operation.tapping) {
+      feedRateVal = (f != null && f > 0 && n != null) ? f * n : null;
+      _feedRateCtrl.text = feedRateVal?.toStringAsFixed(2) ?? '';
+    } else {
+      // Drill feed is per revolution, for solid and indexable drills alike: a
+      // two-insert indexable drill works as one effective edge.
+      double? multiplier = n;
+      if (_operation == Operation.milling) {
+        multiplier = (n != null && z != null && z > 0) ? z * n : null;
       }
-
-      if (multiplier != null && multiplier > 0) {
-        final feedRateDriving = _feedRateFocusNode.hasFocus
-            ? true
-            : _feedFocusNode.hasFocus
-                ? false
-                : _feedRateIsDriving;
-
-        if (!feedRateDriving && f != null && f > 0) {
-          feedRateVal = f * multiplier;
-          if (feedRateVal.isFinite) {
-            _setSilently(_feedRateCtrl, feedRateVal.toStringAsFixed(2));
-          }
-        } else if (feedRateDriving && feedRateVal != null && feedRateVal > 0) {
-          f = feedRateVal / multiplier;
-          if (f.isFinite) _setSilently(_feedCtrl, f.toStringAsFixed(4));
-        }
+      if (_feedRateIsDriving) {
+        f = (feedRateVal != null && feedRateVal > 0 && multiplier != null)
+            ? feedRateVal / multiplier
+            : null;
+        _feedCtrl.text = f?.toStringAsFixed(4) ?? '';
+      } else {
+        feedRateVal =
+            (f != null && f > 0 && multiplier != null) ? f * multiplier : null;
+        _feedRateCtrl.text = feedRateVal?.toStringAsFixed(2) ?? '';
       }
     }
 
@@ -2683,14 +2616,23 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
       _power = null;
       _totalTime = null;
 
-      final cpcApplies = _operation == Operation.turning ||
+      // Cost per edge = price per insert / usable edges per insert. A milling
+      // cutter uses one edge on every insert, so multiply by Z.
+      final insertsInCut = _operation == Operation.turning
+          ? 1.0
+          : (_operation == Operation.milling && _isIndexable)
+              ? ((z != null && z > 0) ? z : null)
+              : null;
+      final costApplies = _operation == Operation.turning ||
           (_operation == Operation.milling && _isIndexable);
-      _cpc = (cpcApplies &&
-              toolPrice != null &&
-              toolPrice > 0 &&
+      _costPerEdge = (costApplies && toolPrice != null && toolPrice > 0)
+          ? toolPrice / edges
+          : null;
+      _cpc = (_costPerEdge != null &&
+              insertsInCut != null &&
               toolLifePerEdge != null &&
               toolLifePerEdge > 0)
-          ? toolPrice / (edges * toolLifePerEdge)
+          ? _costPerEdge! * insertsInCut / toolLifePerEdge
           : null;
 
       if (D == null || D <= 0 || Vc == null || Vc <= 0 || n == null || n <= 0)
@@ -2710,22 +2652,12 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
           break;
 
         case Operation.drilling:
-          if (_isIndexable) {
-            if (z == null || z <= 0) return;
-            final vf = f * z * n;
-            _feedRate = vf;
-            _time = (L != null && L > 0) ? L / vf : null;
-            _mrr = _units == Units.metric
-                ? (math.pi * D * D * vf) / 4000
-                : (math.pi * D * D * vf) / 4;
-          } else {
-            final vf = f * n;
-            _feedRate = vf;
-            _time = (L != null && L > 0) ? L / vf : null;
-            _mrr = _units == Units.metric
-                ? (math.pi * D * D * vf) / 4000
-                : (math.pi * D * D * vf) / 4;
-          }
+          final vf = f * n;
+          _feedRate = vf;
+          _time = (L != null && L > 0) ? L / vf : null;
+          _mrr = _units == Units.metric
+              ? (math.pi * D * D * vf) / 4000
+              : (math.pi * D * D * vf) / 4;
           break;
 
         case Operation.milling:
@@ -2742,7 +2674,6 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
         case Operation.tapping:
           final vf = f * n;
           _feedRate = vf;
-          if (vf.isFinite) _setSilently(_feedRateCtrl, vf.toStringAsFixed(2));
 
           _time = (L != null && L > 0) ? (2 * L / vf) : null;
 
@@ -2777,72 +2708,59 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
 
       if (_material != null) {
         double mm(double v) => _units == Units.metric ? v : v * 25.4;
-        double mPerMin(double v) => _units == Units.metric ? v : v * 0.3048;
 
         final Dmm = mm(D);
         final fmm = mm(f);
         final apmm = ap != null ? mm(ap) : null;
         final aemm = ae != null ? mm(ae) : null;
-        final vcMmin = mPerMin(Vc!);
 
-        double? h;
-        double? A;
-        double? qMetric;
+        double? h; // chip thickness, mm
+        double? force; // cutting force per unit kc, mm2
+        double leverMm = Dmm / 2;
 
         switch (_operation) {
           case Operation.turning:
-            if (apmm != null) {
+            if (apmm != null && apmm > 0) {
               h = fmm;
-              A = apmm * fmm;
-              qMetric = vcMmin * apmm * fmm;
+              force = apmm * fmm;
             }
             break;
           case Operation.drilling:
-            if (_isIndexable) {
-              if (z != null && z > 0) {
-                h = fmm;
-                A = (Dmm / 2) * fmm;
-                final vfMm = fmm * z * n;
-                qMetric = (math.pi * Dmm * Dmm * vfMm) / 4000;
-              }
-            } else {
-              h = fmm / 2;
-              A = (Dmm / 2) * fmm;
-              final vfMm = fmm * n;
-              qMetric = (math.pi * Dmm * Dmm * vfMm) / 4000;
-            }
+            // Mc = D2 x f x kc / 8000: the force acts at a quarter of D.
+            h = _isIndexable ? fmm : fmm / 2;
+            force = (Dmm / 2) * fmm;
+            leverMm = Dmm / 4;
             break;
           case Operation.milling:
-            if (apmm != null && aemm != null) {
-              h = fmm;
-              A = apmm * fmm;
-              final vfMm = fmm * z! * n;
-              qMetric = (apmm * aemm * vfMm) / 1000;
+            if (apmm != null && apmm > 0 && aemm != null && aemm > 0) {
+              h = meanChipThickness(fmm, aemm, Dmm);
+              // Mean force over a revolution, so torque and power agree.
+              force = apmm * aemm * fmm * z! / (math.pi * Dmm);
             }
             break;
           case Operation.tapping:
-            if (z != null && z > 0) {
+            // Mc = P2 x D x kc / 8000. Cutting taps only.
+            if (!_isFormTap && z != null && z > 0) {
               final c = kTapChamferFactors[_tapChamferForm] ?? 2.5;
-              final l4mm = c * fmm;
-              h = (fmm * fmm * 0.5) / (z * l4mm);
-              A = fmm * fmm * 0.5;
-              qMetric = vcMmin * A;
+              h = (fmm * fmm * 0.5) / (z * c * fmm);
+              force = fmm * fmm / 4;
             }
             break;
         }
 
-        if (h != null && h > 0 && A != null && qMetric != null) {
+        if (h != null && h > 0 && force != null) {
           final kc = _material!.kc11 / math.pow(h, _material!.mc);
           _kc = kc;
-          _cuttingForce = A * kc;
-          _torque = _cuttingForce! * (Dmm / 2) / 1000;
-          _power = (qMetric * kc) / (60000 * _assumedEfficiency);
+          _cuttingForce = force * kc;
+          _torque = _cuttingForce! * leverMm / 1000;
+          _power = _torque! * 2 * math.pi * n / (60000 * _assumedEfficiency);
         }
       }
     });
   }
 
   void _clear() {
+    _selectedThreadSize = null;
     _diameterCtrl.clear();
     _speedCtrl.clear();
     _rpmCtrl.clear();
@@ -2869,6 +2787,7 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
       _cuttingForce = null;
       _torque = null;
       _power = null;
+      _costPerEdge = null;
       _cpc = null;
       _totalTime = null;
     });
@@ -2942,12 +2861,25 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
     );
   }
 
+  Future<void> _sharePdf() async {
+    _hideKeyboard();
+    try {
+      await _exportPdf();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not create the PDF.')));
+    }
+  }
+
   Future<void> _exportPdf() async {
     pw.Font? baseFont;
     pw.Font? boldFont;
     try {
-      baseFont = await PdfGoogleFonts.robotoRegular();
-      boldFont = await PdfGoogleFonts.robotoBold();
+      baseFont = await PdfGoogleFonts.robotoRegular()
+          .timeout(const Duration(seconds: 4));
+      boldFont =
+          await PdfGoogleFonts.robotoBold().timeout(const Duration(seconds: 4));
     } catch (_) {
       baseFont = null;
       boldFont = null;
@@ -2983,17 +2915,15 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
         addParam('Depth of cut (ap)', _depthCtrl, uDepth);
         addParam('Cut length', _lengthCtrl, uLength);
         addParam('No. of Passes', _passesCtrl, 'passes');
-        addParam('Tool Price', _toolPriceCtrl, '');
+        addParam('Price per insert', _toolPriceCtrl, '');
         addParam('Avg. Life/Edge (N)', _toolLifeCtrl, 'pcs');
-        addParam('Cutting Edges (Ce)', _edgesCtrl, 'edges');
+        addParam('Edges per insert (Ce)', _edgesCtrl, 'edges');
         break;
       case Operation.drilling:
         addParam('Drill diameter (D)', _diameterCtrl, uDiameter);
         addParam('Cutting speed (Vc)', _speedCtrl, uSpeed);
         addParam('Spindle speed (n)', _rpmCtrl, 'RPM');
-        if (_isIndexable) addParam('Inserts (Z)', _teethCtrl, 'count');
-        addParam(_isIndexable ? 'Feed per insert (fz)' : 'Feed (f)', _feedCtrl,
-            _isIndexable ? uFeedTooth : uFeedRev);
+        addParam('Feed per rev (fn)', _feedCtrl, uFeedRev);
         addParam('Feed rate (Vf)', _feedRateCtrl, uFeedRate);
         addParam('Hole depth', _lengthCtrl, uLength);
         addParam('No. of Holes', _holesCtrl, 'holes');
@@ -3011,9 +2941,9 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
         addParam('Pass length', _lengthCtrl, uLength);
         addParam('No. of Passes', _passesCtrl, 'passes');
         if (_isIndexable) {
-          addParam('Tool Price', _toolPriceCtrl, '');
+          addParam('Price per insert', _toolPriceCtrl, '');
           addParam('Avg. Life/Edge (N)', _toolLifeCtrl, 'pcs');
-          addParam('Cutting Edges (Ce)', _edgesCtrl, 'edges');
+          addParam('Edges per insert (Ce)', _edgesCtrl, 'edges');
         }
         break;
       case Operation.tapping:
@@ -3021,6 +2951,7 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
         addParam('Pitch (P)', _feedCtrl, uPitch);
         addParam('Cutting speed (Vc)', _speedCtrl, uSpeed);
         addParam('Spindle speed (n)', _rpmCtrl, 'RPM');
+        if (_material != null) addParam('Flutes (z)', _teethCtrl, 'count');
         addParam('Tapped depth', _lengthCtrl, uLength);
         addParam('No. of Holes', _holesCtrl, 'holes');
         break;
@@ -3044,22 +2975,24 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
     addResult('Recommended drill size', _drillSize, 'mm', chart: true);
     addResult('Cycle time', _time, 'min', chart: true);
     addResult('Total cycle time', _totalTime, 'min', chart: true);
+    addResult('Cost per edge', _costPerEdge, '');
     addResult('Cost per component (CPC)', _cpc, '');
 
     if (_material != null) {
       addResult('Specific cutting force (kc)', _kc, 'N/mm2');
-      addResult('Main cutting force (Fc)', _cuttingForce, 'N');
+      addResult(_forceLabel, _cuttingForce, 'N');
       addResult('Torque (Mc)', _torque, 'Nm');
       addResult('Power (Pmot)', _power, 'kW');
     }
 
     doc.addPage(
-      pw.Page(
-        build: (context) => pw.Stack(
-          children: [
-            if (watermark != null)
-              pw.Positioned.fill(
-                child: pw.Center(
+      pw.MultiPage(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        pageTheme: pw.PageTheme(
+          pageFormat: PdfPageFormat.a4,
+          buildBackground: (context) => watermark == null
+              ? pw.SizedBox()
+              : pw.Center(
                   child: pw.Transform.rotate(
                     angle: 0.5,
                     child: pw.Opacity(
@@ -3068,59 +3001,52 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
                     ),
                   ),
                 ),
-              ),
-            pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.Text('YG Machining Calculator',
-                    style: pw.TextStyle(
-                        fontSize: 20,
-                        fontWeight: pw.FontWeight.bold,
-                        color: brand)),
-                pw.SizedBox(height: 2),
-                pw.Text(
-                    _pdfSafe('${widget.meta.label}'
-                        '${(_operation == Operation.drilling || _operation == Operation.milling) ? " (${_isIndexable ? "Indexable" : "Solid Carbide"})" : ""}'
-                        ' - '
-                        '${_units == Units.metric ? "Metric" : "Imperial"}'
-                        '${_material != null ? " - ${_materialDisplayName ?? _material!.description}" : ""}'),
-                    style: const pw.TextStyle(fontSize: 11)),
-                pw.SizedBox(height: 18),
-                pw.Text('Parameters',
-                    style: pw.TextStyle(
-                        fontSize: 13, fontWeight: pw.FontWeight.bold)),
-                pw.SizedBox(height: 6),
-                pw.TableHelper.fromTextArray(
-                  headers: const ['Parameter', 'Value'],
-                  data: paramRows,
-                  headerStyle: pw.TextStyle(
-                      fontWeight: pw.FontWeight.bold, color: PdfColors.white),
-                  headerDecoration: pw.BoxDecoration(color: brand),
-                  cellStyle: const pw.TextStyle(fontSize: 10),
-                  cellHeight: 22,
-                ),
-                pw.SizedBox(height: 18),
-                pw.Text('Results',
-                    style: pw.TextStyle(
-                        fontSize: 13, fontWeight: pw.FontWeight.bold)),
-                pw.SizedBox(height: 6),
-                pw.TableHelper.fromTextArray(
-                  headers: const ['Result', 'Value'],
-                  data: resultRows,
-                  headerStyle: pw.TextStyle(
-                      fontWeight: pw.FontWeight.bold, color: PdfColors.white),
-                  headerDecoration: pw.BoxDecoration(color: brand),
-                  cellStyle: const pw.TextStyle(fontSize: 10),
-                  cellHeight: 22,
-                ),
-                if (chartStats.isNotEmpty) ...[
-                  pw.SizedBox(height: 14),
-                  _pdfBarChart(chartStats, brand),
-                ],
-              ],
-            ),
-          ],
         ),
+        build: (context) => [
+          pw.Text('YG Machining Calculator',
+              style: pw.TextStyle(
+                  fontSize: 20, fontWeight: pw.FontWeight.bold, color: brand)),
+          pw.SizedBox(height: 2),
+          pw.Text(
+              _pdfSafe('${widget.meta.label}'
+                  '${(_operation == Operation.drilling || _operation == Operation.milling) ? " (${_isIndexable ? "Indexable" : "Solid Carbide"})" : ""}'
+                  ' - '
+                  '${_units == Units.metric ? "Metric" : "Imperial"}'
+                  '${_material != null ? " - ${_materialDisplayName ?? _material!.description}" : ""}'),
+              style: const pw.TextStyle(fontSize: 11)),
+          pw.SizedBox(height: 18),
+          pw.Text('Parameters',
+              style:
+                  pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),
+          pw.SizedBox(height: 6),
+          pw.TableHelper.fromTextArray(
+            headers: const ['Parameter', 'Value'],
+            data: paramRows,
+            headerStyle: pw.TextStyle(
+                fontWeight: pw.FontWeight.bold, color: PdfColors.white),
+            headerDecoration: pw.BoxDecoration(color: brand),
+            cellStyle: const pw.TextStyle(fontSize: 10),
+            cellHeight: 22,
+          ),
+          pw.SizedBox(height: 18),
+          pw.Text('Results',
+              style:
+                  pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),
+          pw.SizedBox(height: 6),
+          pw.TableHelper.fromTextArray(
+            headers: const ['Result', 'Value'],
+            data: resultRows,
+            headerStyle: pw.TextStyle(
+                fontWeight: pw.FontWeight.bold, color: PdfColors.white),
+            headerDecoration: pw.BoxDecoration(color: brand),
+            cellStyle: const pw.TextStyle(fontSize: 10),
+            cellHeight: 22,
+          ),
+          if (chartStats.isNotEmpty) ...[
+            pw.SizedBox(height: 14),
+            _pdfBarChart(chartStats, brand),
+          ],
+        ],
       ),
     );
 
@@ -3131,6 +3057,7 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
     return Scaffold(
       backgroundColor: _C.bg,
       appBar: AppBar(
@@ -3158,16 +3085,18 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
           ],
         ),
         actions: [
+          if (media.viewInsets.bottom > 0) _keyboardDoneButton(),
           IconButton(
             icon: const Icon(Icons.picture_as_pdf_outlined),
             tooltip: 'Export / share as PDF',
             color: _C.brand,
-            onPressed: _rpm != null ? _exportPdf : null,
+            onPressed: _rpm != null ? _sharePdf : null,
           ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 6, 20, 20),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(20, 6, 20, 20 + media.padding.bottom),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -3235,6 +3164,13 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
             else
               _sectionLabel('PARAMETERS'),
             _card(child: _buildInputFields()),
+            if (_inputHint != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                child: Text(_inputHint!,
+                    style: const TextStyle(
+                        color: _C.danger, fontSize: 11.5, height: 1.3)),
+              ),
             const SizedBox(height: 14),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
@@ -3251,11 +3187,30 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
               child: const Text('Clear'),
             ),
             const SizedBox(height: 14),
-            if (_rpm != null || _cpc != null) _buildResults(),
+            if (_rpm != null || _costPerEdge != null) _buildResults(),
           ],
         ),
       ),
     );
+  }
+
+  String? get _inputHint {
+    if (_operation == Operation.milling) {
+      final d = double.tryParse(_diameterCtrl.text);
+      final ae = double.tryParse(_widthCtrl.text);
+      if (d != null && ae != null && ae > d) {
+        return 'Width (ae) is larger than the cutter diameter.';
+      }
+    }
+    if (_operation == Operation.tapping && _material != null) {
+      if (_isFormTap) {
+        return 'Force, torque and power are for cut taps only.';
+      }
+      if ((double.tryParse(_teethCtrl.text) ?? 0) <= 0) {
+        return 'Enter the number of flutes to get force, torque and power.';
+      }
+    }
+    return null;
   }
 
   Widget _sectionLabel(String text) => Padding(
@@ -3295,10 +3250,7 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
                 children: [
                   Expanded(
                     child: InkWell(
-                      onTap: () {
-                        setState(() => _units = Units.metric);
-                        _recalculate();
-                      },
+                      onTap: () => _changeUnits(Units.metric),
                       child: Center(
                         child: Text(
                           'Metric',
@@ -3314,13 +3266,7 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
                   ),
                   Expanded(
                     child: InkWell(
-                      onTap: () {
-                        setState(() {
-                          _units = Units.imperial;
-                          _isFormTap = false;
-                        });
-                        _recalculate();
-                      },
+                      onTap: () => _changeUnits(Units.imperial),
                       child: Center(
                         child: Text(
                           'Imperial',
@@ -3478,9 +3424,15 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
                     .toList()
                 : <NamedMaterial>[];
 
+            final media = MediaQuery.of(ctx);
+            final keyboard = media.viewInsets.bottom;
             return SafeArea(
-              child: SizedBox(
-                height: MediaQuery.of(ctx).size.height * 0.75,
+              child: Container(
+                margin: EdgeInsets.only(bottom: keyboard),
+                height: math.max(
+                    0,
+                    math.min(media.size.height * 0.75,
+                        media.size.height - keyboard - 60)),
                 child: Column(
                   children: [
                     Padding(
@@ -3635,7 +3587,10 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
   }
 
   Widget _field(TextEditingController ctrl, String label, String unit,
-      {String? symbol, bool computed = false, FocusNode? focusNode}) {
+      {String? symbol,
+      bool computed = false,
+      bool readOnly = false,
+      VoidCallback? onEdited}) {
     final displayLabel = symbol != null ? '$label [$symbol]' : label;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -3656,7 +3611,11 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
               Expanded(
                 child: TextField(
                   controller: ctrl,
-                  focusNode: focusNode,
+                  readOnly: readOnly,
+                  onChanged: (_) {
+                    onEdited?.call();
+                    _recalculate();
+                  },
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
                   style: TextStyle(
@@ -3726,23 +3685,25 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
           _field(_speedCtrl, 'Speed', uSpeed,
               symbol: 'Vc',
               computed: _rpmIsDriving,
-              focusNode: _speedFocusNode),
+              onEdited: () => _rpmIsDriving = false),
           _field(_rpmCtrl, 'Speed', 'RPM',
-              symbol: 'n', computed: !_rpmIsDriving, focusNode: _rpmFocusNode),
+              symbol: 'n',
+              computed: !_rpmIsDriving,
+              onEdited: () => _rpmIsDriving = true),
           _field(_feedCtrl, 'Feed', uFeedRev,
               symbol: 'f',
               computed: _feedRateIsDriving,
-              focusNode: _feedFocusNode),
+              onEdited: () => _feedRateIsDriving = false),
           _field(_feedRateCtrl, 'Feed rate', uFeedRate,
               symbol: 'Vf',
               computed: !_feedRateIsDriving,
-              focusNode: _feedRateFocusNode),
+              onEdited: () => _feedRateIsDriving = true),
           _field(_depthCtrl, 'Depth', uDepth, symbol: 'ap'),
           _field(_lengthCtrl, 'Cut length (opt)', uLength),
           _field(_passesCtrl, 'Passes', 'qty'),
-          _field(_toolPriceCtrl, 'Tool Price', ''),
+          _field(_toolPriceCtrl, 'Price per insert', ''),
           _field(_toolLifeCtrl, 'Avg. Life/Edge', 'pcs', symbol: 'N'),
-          _field(_edgesCtrl, 'Edges', 'qty', symbol: 'Ce'),
+          _field(_edgesCtrl, 'Edges per insert', 'qty', symbol: 'Ce'),
         ]);
       case Operation.drilling:
         return _fieldGrid([
@@ -3750,19 +3711,19 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
           _field(_speedCtrl, 'Speed', uSpeed,
               symbol: 'Vc',
               computed: _rpmIsDriving,
-              focusNode: _speedFocusNode),
+              onEdited: () => _rpmIsDriving = false),
           _field(_rpmCtrl, 'Speed', 'RPM',
-              symbol: 'n', computed: !_rpmIsDriving, focusNode: _rpmFocusNode),
-          if (_isIndexable) _field(_teethCtrl, 'Inserts', 'count', symbol: 'Z'),
-          _field(_feedCtrl, _isIndexable ? 'Feed per insert' : 'Feed',
-              _isIndexable ? uFeedTooth : uFeedRev,
-              symbol: _isIndexable ? 'fz' : 'f',
+              symbol: 'n',
+              computed: !_rpmIsDriving,
+              onEdited: () => _rpmIsDriving = true),
+          _field(_feedCtrl, 'Feed per rev', uFeedRev,
+              symbol: 'fn',
               computed: _feedRateIsDriving,
-              focusNode: _feedFocusNode),
+              onEdited: () => _feedRateIsDriving = false),
           _field(_feedRateCtrl, 'Feed rate', uFeedRate,
               symbol: 'Vf',
               computed: !_feedRateIsDriving,
-              focusNode: _feedRateFocusNode),
+              onEdited: () => _feedRateIsDriving = true),
           _field(_lengthCtrl, 'Depth (opt)', uLength),
           _field(_holesCtrl, 'Holes', 'qty'),
         ]);
@@ -3772,27 +3733,29 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
           _field(_speedCtrl, 'Speed', uSpeed,
               symbol: 'Vc',
               computed: _rpmIsDriving,
-              focusNode: _speedFocusNode),
+              onEdited: () => _rpmIsDriving = false),
           _field(_rpmCtrl, 'Speed', 'RPM',
-              symbol: 'n', computed: !_rpmIsDriving, focusNode: _rpmFocusNode),
+              symbol: 'n',
+              computed: !_rpmIsDriving,
+              onEdited: () => _rpmIsDriving = true),
           _field(_teethCtrl, _isIndexable ? 'Inserts' : 'Teeth', 'count',
               symbol: 'Z'),
           _field(_feedCtrl, 'Feed', uFeedTooth,
               symbol: 'fz',
               computed: _feedRateIsDriving,
-              focusNode: _feedFocusNode),
+              onEdited: () => _feedRateIsDriving = false),
           _field(_feedRateCtrl, 'Feed rate', uFeedRate,
               symbol: 'Vf',
               computed: !_feedRateIsDriving,
-              focusNode: _feedRateFocusNode),
+              onEdited: () => _feedRateIsDriving = true),
           _field(_depthCtrl, 'Depth', uDepth, symbol: 'ap'),
           _field(_widthCtrl, 'Width', uDepth, symbol: 'ae'),
           _field(_lengthCtrl, 'Length (opt)', uLength),
           _field(_passesCtrl, 'Passes', 'qty'),
           if (_isIndexable) ...[
-            _field(_toolPriceCtrl, 'Tool Price', ''),
+            _field(_toolPriceCtrl, 'Price per insert', ''),
             _field(_toolLifeCtrl, 'Avg. Life/Edge', 'pcs', symbol: 'N'),
-            _field(_edgesCtrl, 'Edges', 'qty', symbol: 'Ce'),
+            _field(_edgesCtrl, 'Edges per insert', 'qty', symbol: 'Ce'),
           ],
         ]);
       case Operation.tapping:
@@ -3808,16 +3771,18 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
               _field(_speedCtrl, 'Speed', uSpeed,
                   symbol: 'Vc',
                   computed: _rpmIsDriving,
-                  focusNode: _speedFocusNode),
+                  onEdited: () => _rpmIsDriving = false),
               _field(_rpmCtrl, 'Speed', 'RPM',
                   symbol: 'n',
                   computed: !_rpmIsDriving,
-                  focusNode: _rpmFocusNode),
+                  onEdited: () => _rpmIsDriving = true),
               _field(_feedRateCtrl, 'Feed rate', uFeedRate,
-                  symbol: 'Vf', computed: true),
+                  symbol: 'Vf', computed: true, readOnly: true),
               _field(_lengthCtrl, 'Depth (opt)', uLength),
               _field(_holesCtrl, 'Holes', 'qty'),
-              _field(_teethCtrl, 'Flutes (opt)', 'qty', symbol: 'z'),
+              _field(_teethCtrl, _material == null ? 'Flutes (opt)' : 'Flutes',
+                  'qty',
+                  symbol: 'z'),
             ]),
           ] else ...[
             _threadStandardRow(),
@@ -3828,23 +3793,25 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
               _field(_speedCtrl, 'Speed', uSpeed,
                   symbol: 'Vc',
                   computed: _rpmIsDriving,
-                  focusNode: _speedFocusNode),
+                  onEdited: () => _rpmIsDriving = false),
               _field(_rpmCtrl, 'Speed', 'RPM',
                   symbol: 'n',
                   computed: !_rpmIsDriving,
-                  focusNode: _rpmFocusNode),
+                  onEdited: () => _rpmIsDriving = true),
               _field(_feedRateCtrl, 'Feed rate', uFeedRate,
-                  symbol: 'Vf', computed: true),
+                  symbol: 'Vf', computed: true, readOnly: true),
               _field(_lengthCtrl, 'Depth (opt)', uLength),
               _field(_holesCtrl, 'Holes', 'qty'),
-              _field(_teethCtrl, 'Flutes (opt)', 'qty', symbol: 'z'),
+              _field(_teethCtrl, _material == null ? 'Flutes (opt)' : 'Flutes',
+                  'qty',
+                  symbol: 'z'),
             ]),
           ],
           if (_units == Units.imperial && _threadStandard == 'NPT')
             const Padding(
               padding: EdgeInsets.only(top: 4, bottom: 4),
               child: Text(
-                'Note: NPT is tapered. Tap drill size is computed via standard D-pitch approximation.',
+                'Note: NPT is tapered. Tap drill size comes from the thread table.',
                 style:
                     TextStyle(color: _C.textMuted, fontSize: 11, height: 1.3),
               ),
@@ -3920,8 +3887,9 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
           borderRadius: BorderRadius.circular(8),
           onTap: () {
             setState(() {
+              if (_threadStandard == std) return;
               _threadStandard = std;
-              _selectedThreadSize = null;
+              _clearTapSize();
             });
             _recalculate();
           },
@@ -4053,11 +4021,12 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
     ];
     final primary = <(String, double, String)>[
       ...chartable,
+      if (_costPerEdge != null) ('Cost per edge', _costPerEdge!, ''),
       if (_cpc != null) ('Cost per component (CPC)', _cpc!, ''),
     ];
     final materialStats = <(String, double, String)>[
       if (_kc != null) ('Specific cutting force kc', _kc!, 'N/mm²'),
-      if (_cuttingForce != null) ('Main cutting force Fc', _cuttingForce!, 'N'),
+      if (_cuttingForce != null) (_forceLabel, _cuttingForce!, 'N'),
       if (_torque != null) ('Torque Mc', _torque!, 'Nm'),
       if (_power != null) ('Power Pmot', _power!, 'kW'),
     ];
@@ -4128,10 +4097,17 @@ class _CalculatorDetailScreenState extends State<CalculatorDetailScreen> {
                     letterSpacing: 1)),
             const SizedBox(height: 8),
             ..._gradientStatRows(materialStats),
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text('Assumes 90° entry angle and 80% machine efficiency.',
-                  style: TextStyle(color: Colors.white70, fontSize: 10)),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                  switch (_operation) {
+                    Operation.milling =>
+                      'Average values for side milling with a 90° cutter and 80% machine efficiency.',
+                    Operation.tapping =>
+                      'Assumes a form C chamfer and 80% machine efficiency.',
+                    _ => 'Assumes 90° entry angle and 80% machine efficiency.',
+                  },
+                  style: const TextStyle(color: Colors.white70, fontSize: 10)),
             ),
           ],
           if (chartable.isNotEmpty) ...[
@@ -4338,7 +4314,10 @@ class _MaterialReferenceScreenState extends State<MaterialReferenceScreen> {
                     child: Text('No matches.',
                         style: TextStyle(color: _C.textMuted, fontSize: 13)))
                 : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: EdgeInsets.fromLTRB(
+                        20, 0, 20, 24 + MediaQuery.of(context).padding.bottom),
                     itemCount: rows.length,
                     separatorBuilder: (_, __) =>
                         const Divider(height: 1, color: _C.border),
@@ -4504,16 +4483,17 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
   }
 
   String _fmtDev(double microns) {
-    final mm = microns / 1000;
-    final sign = mm >= 0 ? '+' : '';
-    return '$sign${mm.toStringAsFixed(3)}';
+    if (microns == 0) return '0.000';
+    final sign = microns > 0 ? '+' : '';
+    // JS and js halve the tolerance, which can leave half a micron.
+    final decimals = microns == microns.roundToDouble() ? 3 : 4;
+    return '$sign${(microns / 1000).toStringAsFixed(decimals)}';
   }
 
   @override
   Widget build(BuildContext context) {
-    final letters = _showingHole ? kHoleLetters : kShaftLetters;
-    final letterCtrl = _showingHole ? _holeLetterCtrl : _shaftLetterCtrl;
-    final gradeCtrl = _showingHole ? _holeGradeCtrl : _shaftGradeCtrl;
+    final media = MediaQuery.of(context);
+    final keyboardOpen = media.viewInsets.bottom > 0;
 
     return Scaffold(
       backgroundColor: _C.bg,
@@ -4524,6 +4504,7 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
         bottom: const TopStrip(),
         title: const Text('Tolerance',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        actions: [if (keyboardOpen) _keyboardDoneButton()],
       ),
       body: Column(
         children: [
@@ -4549,35 +4530,43 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(D != null ? _trimZero(D) : '—',
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 64,
-                                fontWeight: FontWeight.w800,
-                                height: 1)),
-                        const SizedBox(width: 8),
-                        if (dev != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 6),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(_fmtDev(dev.$1),
-                                    style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.w700,
-                                        height: 1.2)),
-                                Text(_fmtDev(dev.$2),
-                                    style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.w700,
-                                        height: 1.2)),
-                              ],
-                            ),
+                        Expanded(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(D != null ? _trimZero(D) : '—',
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 64,
+                                          fontWeight: FontWeight.w800,
+                                          height: 1)),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              if (dev != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 6),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      for (final v in [dev.$1, dev.$2])
+                                        Text(_fmtDev(v),
+                                            style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 22,
+                                                fontWeight: FontWeight.w700,
+                                                height: 1.2)),
+                                    ],
+                                  ),
+                                ),
+                            ],
                           ),
-                        const Spacer(),
+                        ),
+                        const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 4),
@@ -4645,57 +4634,38 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
                     builder: (context, _) {
                       final D = double.tryParse(_sizeCtrl.text);
                       if (D == null || D <= 0) return const SizedBox.shrink();
-                      final holeDevBoth =
-                          holeDeviation(D, _holeGrade, _holeLetter);
-                      final shaftDevBoth =
+                      final hole = holeDeviation(D, _holeGrade, _holeLetter);
+                      final shaft =
                           shaftDeviation(D, _shaftGrade, _shaftLetter);
-                      final holeMax = D + holeDevBoth.$1 / 1000;
-                      final holeMin = D + holeDevBoth.$2 / 1000;
-                      final shaftMax = D + shaftDevBoth.$1 / 1000;
-                      final shaftMin = D + shaftDevBoth.$2 / 1000;
-                      final maxClearance = holeMax - shaftMin;
-                      final minClearance = holeMin - shaftMax;
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                        child: _fitCard(maxClearance, minClearance),
+                        child: hole == null || shaft == null
+                            ? _noValueCard(D)
+                            // Subtract in microns: no rounding noise.
+                            : _fitCard(hole.$1 - shaft.$2, hole.$2 - shaft.$1),
                       );
                     },
                   ),
                   const SizedBox(height: 8),
                   SizedBox(
                     height: 220,
-                    child: Row(
+                    // Both pairs stay alive, so each keeps its own position.
+                    child: IndexedStack(
+                      index: _showingHole ? 0 : 1,
                       children: [
-                        Expanded(
-                          child: _wheel(
-                            controller: letterCtrl,
-                            items: letters,
-                            onChanged: (i) {
-                              setState(() {
-                                if (_showingHole) {
-                                  _holeLetter = letters[i];
-                                } else {
-                                  _shaftLetter = letters[i];
-                                }
-                              });
-                            },
-                          ),
+                        _wheelPair(
+                          letterCtrl: _holeLetterCtrl,
+                          gradeCtrl: _holeGradeCtrl,
+                          letters: kHoleLetters,
+                          onLetter: (l) => setState(() => _holeLetter = l),
+                          onGrade: (g) => setState(() => _holeGrade = g),
                         ),
-                        Container(width: 1, color: _C.border),
-                        Expanded(
-                          child: _wheel(
-                            controller: gradeCtrl,
-                            items: _grades.map((g) => '$g').toList(),
-                            onChanged: (i) {
-                              setState(() {
-                                if (_showingHole) {
-                                  _holeGrade = _grades[i];
-                                } else {
-                                  _shaftGrade = _grades[i];
-                                }
-                              });
-                            },
-                          ),
+                        _wheelPair(
+                          letterCtrl: _shaftLetterCtrl,
+                          gradeCtrl: _shaftGradeCtrl,
+                          letters: kShaftLetters,
+                          onLetter: (l) => setState(() => _shaftLetter = l),
+                          onGrade: (g) => setState(() => _shaftGrade = g),
                         ),
                       ],
                     ),
@@ -4712,35 +4682,61 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
               ),
             ),
           ),
-          Row(
-            children: [
-              Expanded(
-                  child: _tab('Hole', _showingHole,
-                      () => setState(() => _showingHole = true))),
-              Expanded(
-                  child: _tab('Shaft', !_showingHole,
-                      () => setState(() => _showingHole = false))),
-            ],
-          ),
+          if (!keyboardOpen)
+            Row(
+              children: [
+                Expanded(
+                    child: _tab('Hole', _showingHole, media.padding.bottom,
+                        () => setState(() => _showingHole = true))),
+                Expanded(
+                    child: _tab('Shaft', !_showingHole, media.padding.bottom,
+                        () => setState(() => _showingHole = false))),
+              ],
+            ),
         ],
       ),
     );
   }
 
-  String _fitCategory() {
-    if (['c', 'd', 'e', 'f', 'g'].contains(_shaftLetter))
-      return 'Clearance fit';
-    if (['k', 'n'].contains(_shaftLetter)) return 'Transition fit';
-    if (['p', 's', 'u'].contains(_shaftLetter)) return 'Interference fit';
-    return 'Reference fit';
+  BoxDecoration get _fitCardDecoration => BoxDecoration(
+      color: _C.brand.withOpacity(0.07),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: _C.brand.withOpacity(0.25)));
+
+  Widget _noValueCard(double size) {
+    return Container(
+      width: double.infinity,
+      decoration: _fitCardDecoration,
+      padding: const EdgeInsets.all(16),
+      child: Text(
+          size > kMaxToleranceSizeMm
+              ? 'Tolerances are available up to 500 mm.'
+              : 'K holes above grade 8 have no ISO 286 value over 3 mm.',
+          style: const TextStyle(color: _C.textMuted, fontSize: 13)),
+    );
   }
 
-  Widget _fitCard(double maxClearance, double minClearance) {
+  /// [largest] and [smallest] are hole minus shaft, in microns. Negative
+  /// values are interference.
+  Widget _fitCard(double largest, double smallest) {
+    final String category;
+    final (String, double) first;
+    final (String, double) second;
+    if (smallest >= 0) {
+      category = 'Clearance fit';
+      first = ('Max clearance', largest);
+      second = ('Min clearance', smallest);
+    } else if (largest <= 0) {
+      category = 'Interference fit';
+      first = ('Max interference', -smallest);
+      second = ('Min interference', -largest);
+    } else {
+      category = 'Transition fit';
+      first = ('Max clearance', largest);
+      second = ('Max interference', -smallest);
+    }
     return Container(
-      decoration: BoxDecoration(
-          color: _C.brand.withOpacity(0.07),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _C.brand.withOpacity(0.25))),
+      decoration: _fitCardDecoration,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Column(
         children: [
@@ -4751,8 +4747,8 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
               children: [
                 Text('$_holeLetter$_holeGrade / $_shaftLetter$_shaftGrade fit',
                     style: const TextStyle(color: _C.textMuted, fontSize: 13)),
-                Text(_fitCategory(),
-                    style: TextStyle(
+                Text(category,
+                    style: const TextStyle(
                         color: _C.brand,
                         fontWeight: FontWeight.w800,
                         fontSize: 14)),
@@ -4760,12 +4756,41 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
             ),
           ),
           const Divider(height: 1, color: _C.border),
-          _row(maxClearance >= 0 ? 'Max clearance' : 'Max interference',
-              '${maxClearance.abs().toStringAsFixed(3)} mm'),
-          _row(minClearance >= 0 ? 'Min clearance' : 'Min interference',
-              '${minClearance.abs().toStringAsFixed(3)} mm'),
+          _row(first.$1, _fmtMicrons(first.$2)),
+          _row(second.$1, _fmtMicrons(second.$2)),
         ],
       ),
+    );
+  }
+
+  String _fmtMicrons(double microns) {
+    final decimals = microns == microns.roundToDouble() ? 3 : 4;
+    return '${(microns / 1000).toStringAsFixed(decimals)} mm';
+  }
+
+  Widget _wheelPair({
+    required FixedExtentScrollController letterCtrl,
+    required FixedExtentScrollController gradeCtrl,
+    required List<String> letters,
+    required ValueChanged<String> onLetter,
+    required ValueChanged<int> onGrade,
+  }) {
+    return Row(
+      children: [
+        Expanded(
+          child: _wheel(
+              controller: letterCtrl,
+              items: letters,
+              onChanged: (i) => onLetter(letters[i])),
+        ),
+        Container(width: 1, color: _C.border),
+        Expanded(
+          child: _wheel(
+              controller: gradeCtrl,
+              items: _grades.map((g) => '$g').toList(),
+              onChanged: (i) => onGrade(_grades[i])),
+        ),
+      ],
     );
   }
 
@@ -4789,11 +4814,13 @@ class _ToleranceScreenState extends State<ToleranceScreen> {
     return d == d.roundToDouble() ? d.toStringAsFixed(0) : d.toString();
   }
 
-  Widget _tab(String label, bool selected, VoidCallback onTap) {
+  Widget _tab(
+      String label, bool selected, double bottomInset, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 18),
+        // Keeps the label above the phone's navigation bar.
+        padding: EdgeInsets.only(top: 18, bottom: 18 + bottomInset),
         color: selected ? _C.brand : const Color(0xFF3A3D44),
         child: Text(label,
             textAlign: TextAlign.center,
