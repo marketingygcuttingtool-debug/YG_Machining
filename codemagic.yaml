@@ -8,6 +8,8 @@ workflows:
     environment:
       groups:
         - app_store_credentials
+      vars:
+        APP_STORE_CONNECT_ALTOOL_ADDITIONAL_ARGUMENTS: "--apple-id 6814112920"
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.yg.machiningcalculator
